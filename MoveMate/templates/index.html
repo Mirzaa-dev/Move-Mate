@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c2 %}
+<section class="text-center py-5"><span class="buddy mb-3" style="width:96px;height:96px"></span><h1 class="display-5 fw-bold">Small breaks. Big energy.</h1>
+<p class="lead">MoveMate reminds you to stretch, tracks your movement and keeps you motivated.</p><a class="btn btn-mm btn-lg" href="/register">Get Started</a> <a class="btn btn-outline-secondary btn-lg rounded-pill" href="/login">Login</a></section>
+<section class="row g-3 text-center">{% for i,t,d in [("bi-alarm","Break Timer","Customizable reminders."),("bi-heart-pulse","Exercise Library","Guided stretches."),("bi-graph-up","Progress","Charts from your real data.")] %}
+<div class="col-md-4"><div class="card p-4 h-100"><i class="bi {{i}} fs-1" style="color:var(--p)"></i><h5>{{t}}</h5><p>{{d}}</p></div></div>{% endfor %}</section>
+<section class="my-5 text-center"><h3>How it works</h3><p>1. Sign up · 2. Start a timer · 3. Stretch · 4. Watch your streak grow.</p></section>{% endblock %}

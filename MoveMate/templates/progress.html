@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}<h2>Progress</h2><div class="row g-3 text-center mb-3">{% for l,i in [("Total breaks","tb"),("Movement minutes","tm"),("Exercises done","te")] %}<div class="col-4"><div class="card p-3"><div class="fs-2 fw-bold" id="{{i}}">0</div>{{l}}</div></div>{% endfor %}</div>
+<div id="empty" class="alert alert-info d-none">No activity yet — complete a break or exercise to see charts.</div>
+<div class="row g-3"><div class="col-md-8"><div class="card p-3"><canvas id="c1"></canvas></div></div><div class="col-md-4"><div class="card p-3"><canvas id="c2"></canvas></div></div></div>{% endblock %}
+{% block js %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3"></script><script src="{{ url_for('static',filename='js/charts.js') }}"></script>{% endblock %}

@@ -1,0 +1,7 @@
+<div class="panel"><div class="d-flex justify-content-between"><h4><i class="bi bi-alarm"></i> Take a Break!</h4></div><p class="text-muted small" id="rname" style="letter-spacing:.12em"></p>
+<div class="ring" id="ring"><div><div><small class="fw-normal">Time Remaining</small><div id="time" style="font-size:2.6rem">02:00</div></div></div></div>
+<img src="/static/images/stretch.svg" alt="" style="height:140px;display:block;margin:.6rem auto"><p class="small text-center" id="instr"></p>
+<div class="text-center mb-2"><label class="small text-muted">Minutes </label> <input id="mins" type="number" min="1" max="240" value="{{s.duration_min}}" class="form-control d-inline-block" style="width:80px"></div>
+<div class="d-flex flex-wrap gap-2 justify-content-center"><button id="start" class="tile"><i class="bi bi-play-fill d-block fs-5"></i>Start</button><button id="pause" class="tile"><i class="bi bi-pause-fill d-block fs-5"></i>Pause</button><button id="reset" class="tile"><i class="bi bi-arrow-counterclockwise d-block fs-5"></i>Reset</button><button id="postpone" class="tile"><i class="bi bi-arrow-clockwise d-block fs-5"></i>Postpone</button><button id="skip" class="tile"><i class="bi bi-skip-forward d-block fs-5"></i>Skip</button></div>
+<div class="text-center"><button id="finish" class="btn btn-mm mt-3 d-none">Mark break as completed</button></div></div>
+<script>const CFG={sound:{{s.sound}}==1,browser:{{s.browser_notif}}==1,stype:'{{s.stretch_type}}'}</script><script src="{{ url_for('static',filename='js/timer.js') }}"></script>

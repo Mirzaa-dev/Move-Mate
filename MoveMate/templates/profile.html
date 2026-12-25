@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}<div class="row g-3"><div class="col-lg-6"><div class="panel"><h5>Profile</h5><input id="pn" class="form-control mb-2" value="{{user.name}}"><input id="pe" type="email" class="form-control mb-2" value="{{user.email}}"><button id="sp" class="btn btn-mm">Save profile</button></div></div>
+<div class="col-lg-6"><div class="panel"><h5>Change password</h5><input id="cp" type="password" class="form-control mb-2" placeholder="Current"><input id="np" type="password" class="form-control mb-2" placeholder="New (min 8)"><button id="spw" class="btn btn-mm">Update password</button></div></div></div>{% endblock %}
+{% block js %}<script>const go=(u,d)=>api(u,d).then(()=>toast('Saved!')).catch(e=>toast(e.message,false));
+sp.onclick=()=>go('/api/profile',{name:pn.value,email:pe.value});spw.onclick=()=>go('/api/password',{current:cp.value,new:np.value})</script>{% endblock %}

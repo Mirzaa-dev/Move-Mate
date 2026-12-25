@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}<h2>Exercise Library</h2>
+{% for cat,items in cats.items() %}<h5 class="mt-4">{{cat}}</h5><div class="row g-3">{% for e in items %}<div class="col-md-4"><div class="card p-3 h-100"><i class="bi {{e.icon}} fs-2" style="color:var(--p)"></i><h6>{{e.name}}</h6><small>{{e.minutes}} min · {{e.difficulty}}</small>
+<div class="mt-2"><button class="btn btn-mm btn-sm" data-bs-toggle="modal" data-bs-target="#m{{e.id}}">Start Exercise</button> <button class="btn btn-outline-success btn-sm rounded-pill done" data-id="{{e.id}}">Mark as Completed</button></div></div></div>
+<div class="modal fade" id="m{{e.id}}"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5>{{e.name}}</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><ol>{% for s in e.steps.split('|') %}<li>{{s}}</li>{% endfor %}</ol><b>Benefits:</b> {{e.benefits}}</div>
+<div class="modal-footer"><button class="btn btn-mm done" data-id="{{e.id}}" data-bs-dismiss="modal">Mark as Completed</button></div></div></div></div>{% endfor %}</div>{% endfor %}{% endblock %}
+{% block js %}<script>document.querySelectorAll('.done').forEach(b=>b.onclick=()=>api('/api/exercises/'+b.dataset.id+'/complete').then(()=>toast('Exercise saved!')).catch(e=>toast(e.message,false)))</script>{% endblock %}
